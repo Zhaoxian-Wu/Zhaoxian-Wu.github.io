@@ -5,14 +5,20 @@
   <!-- Basic Page Needs
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <meta charset="utf-8">
-  <title>{{ site.data.main_info.name }} | {{ page.title }}</title>
-  <meta name="description" content="Homepage for Zhaoxian Wu, Ph.D. student in Electrical and Computer Engineering at Cornell University and Cornell Tech.">
-  <meta name="author" content="Zhaoxian">
-  <meta property="og:title" content="Zhaoxian Wu | Home" />
+  {%- assign site_name = site.data.main_info.name -%}
+  {%- capture page_title -%}
+    {{ site_name }}{% if page.title and page.title != empty %} | {{ page.title }}{% endif %}
+  {%- endcapture %}
+  {%- assign page_description = page.description | default: site.data.main_info.description -%}
+  {%- assign canonical_url = page.url | absolute_url %}
+  <title>{{ page_title | escape }}</title>
+  <meta name="description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
+  <meta name="author" content="{{ site_name | escape }}">
+  <meta property="og:title" content="{{ page_title | escape }}" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://zhaoxian-wu.github.io/" />
-  <meta property="og:site_name" content="Zhaoxian Wu" />
-  <link rel="canonical" href="https://zhaoxian-wu.github.io/" />
+  <meta property="og:url" content="{{ canonical_url | escape }}" />
+  <meta property="og:site_name" content="{{ site_name | escape }}" />
+  <link rel="canonical" href="{{ canonical_url | escape }}" />
 
   <!-- Mobile Specific Metas
   –––––––––––––––––––––––––––––––––––––––––––––––––– -->
